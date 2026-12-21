@@ -50,9 +50,13 @@ public class Projectile : NetworkBehaviour
 
             playerHealth.TakeDamage(_damage);
             Debug.Log($"{_shooterClientId} : {playerHealth.OwnerClientId} АјАн");
+            other.GetComponent<PlayerHitEffect>().PlayEffectRpc();
 
             NetworkObject.Despawn();
-            return;
+        }
+        else
+        {
+            NetworkObject.Despawn();
         }
     }
 }
