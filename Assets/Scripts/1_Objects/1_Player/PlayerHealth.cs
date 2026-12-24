@@ -6,7 +6,6 @@ using UnityEngine;
 public class PlayerHealth : NetworkBehaviour
 {
     [SerializeField] private int _defaultHealth;
-
     [SerializeField] private TextMeshProUGUI _healthText;
 
     private NetworkVariable<int> _health = new();
